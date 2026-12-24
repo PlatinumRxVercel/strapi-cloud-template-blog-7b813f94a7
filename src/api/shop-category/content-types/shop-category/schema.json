@@ -4,7 +4,7 @@
   "info": {
     "singularName": "shop-category",
     "pluralName": "shop-categories",
-    "displayName": "Shop Category"
+    "displayName": "Shop Categories"
   },
   "options": {
     "draftAndPublish": true

@@ -995,7 +995,7 @@ export interface ApiShopCategoryShopCategory
   extends Struct.CollectionTypeSchema {
   collectionName: 'shop_categories';
   info: {
-    displayName: 'Shop Category';
+    displayName: 'Shop Categories';
     pluralName: 'shop-categories';
     singularName: 'shop-category';
   };
