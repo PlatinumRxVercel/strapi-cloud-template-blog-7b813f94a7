@@ -18,6 +18,11 @@ function registerShopCategoryMiddleware(strapi) {
       throw new errors.ValidationError('Create a new shop category through the catalog upload.');
     }
 
+    // The REST service defaults to published. Use the separate publish action to go live.
+    if (action === 'create' || action === 'update') {
+      context.params = { ...params, status: 'draft' };
+    }
+
     // Strapi defers required, format, and unique-field checks until publication.
     if (action === 'create') {
       const slug = data?.slug;
@@ -28,13 +33,22 @@ function registerShopCategoryMiddleware(strapi) {
       if (typeof data.title !== 'string' || !data.title.trim()) {
         throw new errors.ValidationError('A shop category requires a title.');
       }
-      const existing = await categories.findFirst({
-        filters: { slug },
-        fields: ['slug'],
+
+      return strapi.db.transaction(async ({ trx }) => {
+        // SQLite uses a single connection. Postgres needs a lock across workers
+        // because Strapi only checks unique fields when publishing.
+        if (strapi.db.dialect.client === 'postgres') {
+          await trx.raw('SELECT pg_advisory_xact_lock(hashtext(?))', [uid + ':' + slug]);
+        }
+
+        const existing = await categories.findFirst({
+          status: 'draft',
+          filters: { slug },
+          fields: ['title', 'slug', 'publishedAt'],
+        });
+        // A retry must preserve any edits made since the first upload.
+        return existing ?? next();
       });
-      if (existing) {
-        throw new errors.ValidationError('A shop category already uses this slug.');
-      }
     }
 
     if (action === 'update' && Object.hasOwn(data ?? {}, 'slug')) {
@@ -42,11 +56,6 @@ function registerShopCategoryMiddleware(strapi) {
       if (!existing || existing.slug !== data.slug) {
         throw new errors.ValidationError('The shop category slug is read-only after creation.');
       }
-    }
-
-    // The REST service defaults to published. Use the separate publish action to go live.
-    if (action === 'create' || action === 'update') {
-      context.params = { ...params, status: 'draft' };
     }
 
     return next();
