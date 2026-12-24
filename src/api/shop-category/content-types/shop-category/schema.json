@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shop_categories",
+  "info": {
+    "singularName": "shop-category",
+    "pluralName": "shop-categories",
+    "displayName": "Shop Category"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "regex": "\\S"
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "regex": "^[^/\\s?#\\\\]+(?:/[^/\\s?#\\\\]+)*$"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "component",
+      "component": "disease.metadata",
+      "repeatable": false
+    },
+    "body": {
+      "type": "dynamiczone",
+      "components": [
+        "disease.content-block",
+        "disease.faq-block"
+      ]
+    }
+  }
+}
