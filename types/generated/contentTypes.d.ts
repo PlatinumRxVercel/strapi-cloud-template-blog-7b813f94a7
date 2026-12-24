@@ -991,6 +991,43 @@ export interface ApiPdpPdp extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiShopCategoryShopCategory
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'shop_categories';
+  info: {
+    displayName: 'Shop Categories';
+    pluralName: 'shop-categories';
+    singularName: 'shop-category';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    body: Schema.Attribute.DynamicZone<
+      ['disease.content-block', 'disease.faq-block']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    heading: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::shop-category.shop-category'
+    > &
+      Schema.Attribute.Private;
+    metadata: Schema.Attribute.Component<'disease.metadata', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiTagTag extends Struct.CollectionTypeSchema {
   collectionName: 'tags';
   info: {
@@ -1631,6 +1668,7 @@ declare module '@strapi/strapi' {
       'api::disease.disease': ApiDiseaseDisease;
       'api::global.global': ApiGlobalGlobal;
       'api::pdp.pdp': ApiPdpPdp;
+      'api::shop-category.shop-category': ApiShopCategoryShopCategory;
       'api::tag.tag': ApiTagTag;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
