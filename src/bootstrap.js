@@ -281,7 +281,7 @@ async function main() {
 module.exports = async () => {
   await seedExampleApp();
   await pinBlogImageUrlInCoverSlot();
-  await configureDiseaseForm();
+  await configureForms();
 };
 
 async function pinBlogImageUrlInCoverSlot() {
@@ -339,9 +339,40 @@ async function pinBlogImageUrlInCoverSlot() {
   });
 }
 
-// Form labels, notes and layout for Disease and the components it uses, one inner array per form row.
+// Form labels, notes and layout for Disease, Shop Categories and the components they use, one inner array per form row.
 // Applied on every startup, so change them here: edits made in "Configure the view" are overwritten.
-const diseaseFormConfig = {
+const formConfigs = {
+  "api::shop-category.shop-category": {
+    mainField: "title",
+    rows: [
+      [
+        {
+          name: "title",
+          size: 6,
+          label: "Title",
+          description: "Set by the catalog upload",
+          editable: false,
+        },
+        // configureShopCategorySlug makes the slug read-only.
+        {
+          name: "slug",
+          size: 6,
+          label: "Slug",
+          description: "Set by the catalog upload",
+        },
+      ],
+      [
+        {
+          name: "heading",
+          size: 12,
+          label: "Heading",
+          description: "Used as the page H1",
+        },
+      ],
+      [{ name: "metadata", size: 12, label: "SEO Metadata" }],
+      [{ name: "body", size: 12, label: "Body" }],
+    ],
+  },
   "api::disease.disease": {
     mainField: "title",
     rows: [
@@ -609,10 +640,10 @@ const diseaseFormConfig = {
   },
 };
 
-async function configureDiseaseForm() {
+async function configureForms() {
   const contentManager = strapi.plugin("content-manager");
 
-  for (const [uid, { mainField, rows }] of Object.entries(diseaseFormConfig)) {
+  for (const [uid, { mainField, rows }] of Object.entries(formConfigs)) {
     const isComponent = uid in strapi.components;
     const model = isComponent
       ? strapi.components[uid]
