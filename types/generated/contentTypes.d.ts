@@ -1004,7 +1004,7 @@ export interface ApiShopCategoryShopCategory
   };
   attributes: {
     body: Schema.Attribute.DynamicZone<
-      ['disease.content-block', 'disease.faq-block']
+      ['disease.content-block', 'disease.faq-block', 'disease.table-block']
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
