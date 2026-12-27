@@ -33,7 +33,8 @@
       "type": "dynamiczone",
       "components": [
         "disease.content-block",
-        "disease.faq-block"
+        "disease.faq-block",
+        "disease.table-block"
       ]
     }
   }
